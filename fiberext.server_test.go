@@ -49,7 +49,7 @@ func startServer(t *testing.T, cfg *fiberext.Config) fiberext.Server {
 	port := l.Addr().(*net.TCPAddr).Port
 	l.Close()
 
-	ctx, cancel := context.WithCancel(context.Background())
+	ctx, cancel := context.WithCancel(t.Context())
 	cfg.WithHost("127.0.0.1").WithPort(port)
 	srv := fiberext.Run(ctx, cfg)
 
@@ -479,7 +479,7 @@ func TestServer_Middleware_ShortCircuit(t *testing.T) {
 
 	srv := startServer(t, cfg)
 
-	for i := 0; i < limit; i++ {
+	for range limit {
 		resp := do(t, srv, newRequest(t, http.MethodGet, "/data", nil))
 		assertStatus(t, resp, http.StatusOK)
 	}

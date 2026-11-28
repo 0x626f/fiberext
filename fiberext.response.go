@@ -1,8 +1,6 @@
 package fiberext
 
-import (
-	"github.com/gofiber/fiber/v3"
-)
+import "github.com/gofiber/fiber/v3"
 
 // Continue responds with 100 Continue.
 func Continue(ctx Context) error {
@@ -317,4 +315,27 @@ func NotExtended(ctx Context, obj ...any) error {
 // NetworkAuthenticationRequired responds with 511 Network Authentication Required.
 func NetworkAuthenticationRequired(ctx Context, obj ...any) error {
 	return RespondError(ctx, fiber.StatusNetworkAuthenticationRequired, obj...)
+}
+
+// Respond writes status and optionally serializes obj as JSON.
+func Respond(ctx Context, code int, obj ...any) error {
+	ctx.Status(code)
+
+	if len(obj) > 0 {
+		return ctx.JSON(obj[0])
+	}
+
+	return nil
+}
+
+// RespondError writes status, optionally serializes obj, and returns a fiber.Error.
+func RespondError(ctx Context, code int, obj ...any) error {
+	ctx.Status(code)
+	if len(obj) > 0 {
+		if err := ctx.JSON(obj[0]); err != nil {
+			return err
+		}
+	}
+
+	return fiber.NewError(code)
 }

@@ -257,3 +257,20 @@ cfg.WithErrorHandler(func(c fiberext.Context, err error) error {
     })
 })
 ```
+
+## Package Layout
+
+```text
+github.com/0x626f/fiberext
+├── fiberext.config.go  # Config, NewConfig
+├── fiberext.health.go  # HealthCheckResource
+├── fiberext.request.go  # FromParams, FromBody, FromQuery, GetParam, …
+├── fiberext.response.go  # Continue, SwitchingProtocols, Processing, EarlyHints, …
+├── fiberext.routes.go  # Controller, NewController, Resource, NewResource
+├── fiberext.server.go  # Run
+└── fiberext.types.go  # Server, Handler, ErrorHandler, Context
+```
+
+Tests mirror their production filenames (`<file>_test.go`). Shared fakes live in
+`*.fixtures_test.go`; suites that need live infrastructure use `*.integration_test.go`
+and skip without their environment variables. Agents follow [AGENTS.md](AGENTS.md).
